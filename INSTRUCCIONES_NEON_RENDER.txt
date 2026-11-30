@@ -1,0 +1,84 @@
+GESTIÓN CGTI - VERSIÓN WEB CON NEON + RENDER
+
+Esta versión ya no necesita SQL Server Express ni el controlador ODBC de Windows.
+Flask se conecta a PostgreSQL alojado en Neon mediante la variable DATABASE_URL.
+
+ARCHIVOS IMPORTANTES
+- app.py: servidor Flask y API.
+- db.py: conexión con PostgreSQL/Neon.
+- CREAR_TABLAS_NEON.sql: crea las tablas necesarias.
+- crear_admin.py: crea el primer administrador.
+- requirements.txt: dependencias.
+- Procfile y render.yaml: configuración de despliegue.
+
+PARTE 1. CREAR LA BASE DE DATOS EN NEON
+1. Entra a https://neon.tech/ y crea una cuenta.
+2. Crea un proyecto PostgreSQL.
+3. Abre SQL Editor dentro del proyecto.
+4. Abre CREAR_TABLAS_NEON.sql, copia todo su contenido y ejecútalo en SQL Editor.
+5. En el Dashboard de Neon pulsa Connect y copia la cadena de conexión. Si aparece la opción pooled connection, puedes usarla.
+6. La cadena comienza con postgresql:// o postgres://. No la compartas: contiene la contraseña de la base.
+
+IMPORTANTE SOBRE LOS DATOS ANTERIORES
+Neon inicia con una base nueva. El SQL crea la estructura, pero no recupera automáticamente los registros que estaban en tu SQL Server local.
+Si necesitas conservar tus materiales, expórtalos desde SQL Server a CSV e impórtalos en la tabla Inventario de Neon antes de poner el sistema en uso.
+
+PARTE 2. CREAR EL ADMINISTRADOR INICIAL
+El registro público crea cuentas con rol Usuario. No permite que cualquiera se otorgue permisos de administrador.
+Para crear tu administrador:
+1. En tu computadora abre PowerShell dentro de esta carpeta.
+2. Instala dependencias: py -m pip install -r requirements.txt
+3. Configura la cadena de Neon en esa terminal:
+   $env:DATABASE_URL="PEGA_AQUI_LA_CADENA_DE_NEON"
+4. Ejecuta: py crear_admin.py
+5. Escribe nombre, usuario y contraseña (mínimo 8 caracteres).
+6. Inicia sesión en la web con esa cuenta. Solo el administrador puede entrar a Gestión de Usuarios.
+
+PARTE 3. PUBLICAR LA APLICACIÓN CON RENDER
+1. Crea una cuenta en https://github.com/ y un repositorio nuevo.
+2. Sube el contenido de esta carpeta al repositorio. app.py debe quedar en la raíz del repositorio.
+3. Entra a https://render.com/ y crea una cuenta.
+4. En Render selecciona New > Web Service.
+5. Conecta el repositorio de GitHub.
+6. Configura:
+   - Root Directory: vacío si app.py está en la raíz del repositorio.
+   - Runtime: Python 3.
+   - Build Command: pip install -r requirements.txt
+   - Start Command: gunicorn app:app
+   - Instance Type: Free, si está disponible.
+7. En Environment agrega:
+   - DATABASE_URL = la cadena de conexión de Neon.
+   - SECRET_KEY = una clave larga, aleatoria y privada. No uses la contraseña de Neon.
+8. Pulsa Create Web Service y espera a que termine el despliegue.
+9. Abre la dirección *.onrender.com que Render te asigne y compártela con tus usuarios.
+
+Si subes la carpeta contenedora en lugar de su contenido, indica en Root Directory la ruta que contiene app.py.
+
+PARTE 4. CÓMO FUNCIONA
+- Todas las personas entran a la misma dirección web.
+- Cada persona se registra e inicia sesión.
+- Los datos de inventario, préstamos, movimientos ambientales y reportes se guardan en Neon y se comparten entre los usuarios.
+- Los usuarios nuevos tienen rol Usuario.
+- El administrador creado con crear_admin.py puede administrar cuentas.
+- Las API de datos requieren sesión iniciada.
+- La gestión de usuarios está restringida al administrador.
+- Cerrar Sesión elimina la sesión del servidor.
+
+EJECUCIÓN LOCAL DE ESTA VERSIÓN
+En PowerShell, dentro de esta carpeta:
+  py -m pip install -r requirements.txt
+  $env:DATABASE_URL="TU_CADENA_DE_NEON"
+  $env:SECRET_KEY="una-clave-local-larga"
+  py app.py
+Abre http://127.0.0.1:5000
+
+PLANES GRATUITOS Y LIMITACIONES
+Neon ofrece un plan gratuito con límites de cómputo, almacenamiento y transferencia.
+Render también ofrece alojamiento web gratuito con limitaciones: el servicio puede apagarse después de un periodo sin visitas y tardar cerca de un minuto en iniciar cuando alguien vuelve a entrar.
+Es adecuado para una demostración escolar o un proyecto pequeño, pero no garantiza disponibilidad permanente.
+
+SEGURIDAD
+- Nunca publiques DATABASE_URL ni SECRET_KEY.
+- No subas archivos .env al repositorio.
+- Usa contraseñas seguras.
+- Si compartiste alguna vez la cadena de conexión, cámbiala desde Neon.

@@ -1,0 +1,257 @@
+body {
+    background-color: #0d0b1e !important;
+    color: #ffffff !important;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar {
+    background-color: #121026;
+    width: 280px;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+.main-content {
+    background-color: #0d0b1e;
+    min-height: 100vh;
+    flex-grow: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 25px;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.selected-border {
+    border-left: 4px solid #3b82f6;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.text-field {
+    background-color: #1b1836 !important;
+    color: #ffffff !important;
+    border: 1px solid #2d294e !important;
+    border-radius: 6px !important;
+    padding: 6px 12px !important;
+}
+
+.btn-purple {
+    background-color: #3b376e;
+    color: white;
+    border-radius: 18px;
+    padding: 8px 24px;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-gray {
+    background-color: #4a4a52;
+    color: white;
+    border-radius: 18px;
+    padding: 8px 24px;
+    border: none;
+}
+
+.btn-danger-red {
+    background-color: #e60000;
+    color: white;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+}
+
+.table-custom {
+    background-color: #121026 !important;
+    color: white !important;
+    border-color: #2d294e !important;
+}
+
+.table-custom th {
+    background-color: #181533 !important;
+    color: white !important;
+    border-bottom: 1px solid #2d294e !important;
+}
+
+.table-custom td {
+    background-color: #121026 !important;
+    color: white !important;
+    border-bottom: 1px solid #1f1b3d !important;
+}
+
+.card-dash {
+    background-color: #1b1836;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card-dash-warning {
+    background-color: #4d1c1c;
+    border: 1px solid #ff4d4d;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Ajustes responsivos: conservan el diseño de escritorio y adaptan móviles */
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.main-content {
+    min-width: 0;
+    width: 100%;
+}
+
+main {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+}
+
+input, select, textarea {
+    max-width: 100%;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+main table {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    body > .d-flex {
+        flex-direction: column !important;
+        width: 100%;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        height: auto;
+        padding: 12px !important;
+    }
+
+    .sidebar .text-center.py-3 {
+        padding-top: 6px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .sidebar .menu-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 10px 14px;
+    }
+
+    .sidebar nav,
+    .sidebar .nav,
+    .sidebar .menu,
+    .sidebar > div:last-child {
+        max-width: 100%;
+    }
+
+    .main-content {
+        width: 100%;
+        min-height: auto;
+        padding: 16px !important;
+    }
+
+    main {
+        padding: 16px !important;
+    }
+
+    .container, .container-fluid {
+        max-width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .row {
+        margin-left: -6px;
+        margin-right: -6px;
+    }
+
+    .row > * {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .card-dash, .card-dash-warning {
+        padding: 14px;
+    }
+
+    .btn-purple, .btn-gray {
+        padding: 8px 16px;
+    }
+
+    /* Las tablas mantienen sus columnas y permiten desplazamiento horizontal */
+    main table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    main form .row > [class*="col-"] {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 8px !important;
+    }
+
+    .sidebar .menu-item {
+        font-size: 13px;
+        padding: 9px 10px;
+    }
+
+    main, .main-content {
+        padding: 12px !important;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    .btn, button {
+        max-width: 100%;
+    }
+
+    .card-dash, .card-dash-warning {
+        padding: 12px;
+    }
+}
